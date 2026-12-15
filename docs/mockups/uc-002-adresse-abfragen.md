@@ -5,7 +5,7 @@ Beschriftung.
 
 ```text
 +--------------------------------------------------------------------------------+
-| NAD  Nationaler Adressdienst          Steueramt Kanton Bern · S. Keller  [Abmelden] |
+| NAD  Nationaler Adressdienst     Steueramt Kanton Bern · S. Keller  [Abmelden] |
 +--------------------------------------------------------------------------------+
 | Adresse abfragen                                                               |
 |                                                                                |
@@ -15,7 +15,7 @@ Beschriftung.
 |                                                                                |
 |  AHV-Nummer *       [ 756.____.____.__ ]                                       |
 |                                                                                |
-|                                             [ Abfragen ]                      |
+|                                              [ Abfragen ]                      |
 +--------------------------------------------------------------------------------+
 | Ergebnis                                                                       |
 |  +--------------------------------------------------------------------------+  |

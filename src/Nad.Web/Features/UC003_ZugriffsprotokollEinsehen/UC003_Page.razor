@@ -1,0 +1,89 @@
+@page "/zugriffsprotokoll"
+@rendermode InteractiveServer
+@attribute [Authorize(Roles = "Datenschutzverantwortliche")]
+
+<PageTitle>Zugriffsprotokoll · NAD</PageTitle>
+
+<h1>Zugriffsprotokoll</h1>
+
+<section class="filter" aria-label="Filter">
+    <div class="filter-feld">
+        <label for="beginn" class="form-label">Beginn</label>
+        <input id="beginn" type="date" class="form-control @(Fehler(UC003_Handler.FilterZeitraum) is null ? "" : "is-invalid")"
+               @bind="beginn" />
+    </div>
+    <div class="filter-feld">
+        <label for="ende" class="form-label">Ende</label>
+        <input id="ende" type="date" class="form-control @(Fehler(UC003_Handler.FilterZeitraum) is null ? "" : "is-invalid")"
+               @bind="ende" />
+        @if (Fehler(UC003_Handler.FilterZeitraum) is { } zf)
+        {
+            <div class="invalid-feedback d-block" role="alert">@zf</div>
+        }
+    </div>
+    <div class="filter-feld">
+        <label for="stelle" class="form-label">Berechtigte Stelle</label>
+        <select id="stelle" class="form-select" @bind="stelleId">
+            <option value="">Alle</option>
+            @foreach (var s in stellen)
+            {
+                <option value="@s.Id">@s.Name</option>
+            }
+        </select>
+    </div>
+    <div class="filter-feld">
+        <label for="ahv" class="form-label">AHV-Nummer der gefundenen Person</label>
+        <input id="ahv" class="form-control @(Fehler(UC003_Handler.FilterAhvNummer) is null ? "" : "is-invalid")"
+               placeholder="756.XXXX.XXXX.XX" @bind="ahvNummer" />
+        @if (Fehler(UC003_Handler.FilterAhvNummer) is { } af)
+        {
+            <div class="invalid-feedback d-block" role="alert">@af</div>
+        }
+    </div>
+    <div class="filter-feld filter-aktion">
+        <button class="btn btn-primary" @onclick="Filtern" disabled="@laedt">Filtern</button>
+    </div>
+</section>
+
+@if (laedt && ergebnis is null)
+{
+    <p aria-live="polite">Protokolleinträge werden geladen …</p>
+}
+else if (ergebnis is not null)
+{
+    @if (ergebnis.Anzahl == 0)
+    {
+        <p class="leer" role="status">@UC003_Handler.KeineEintraege</p>
+    }
+    else
+    {
+        <p class="anzahl" role="status">@ergebnis.Anzahl Protokolleinträge</p>
+        <table class="table table-sm protokoll">
+            <thead>
+                <tr>
+                    <th scope="col">Zeitpunkt</th>
+                    <th scope="col">Berechtigte Stelle</th>
+                    <th scope="col">Sachbearbeitende</th>
+                    <th scope="col">Zweck</th>
+                    <th scope="col">Identifikationsmerkmale</th>
+                    <th scope="col">Anzahl Treffer</th>
+                    <th scope="col">Gefundene Person</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var z in ergebnis.Eintraege)
+                {
+                    <tr>
+                        <td>@Lokal(z.Zeitpunkt)</td>
+                        <td>@z.BerechtigteStelle</td>
+                        <td>@z.Sachbearbeitende</td>
+                        <td>@z.Zweck</td>
+                        <td>@z.Identifikationsmerkmale</td>
+                        <td>@z.AnzahlTreffer</td>
+                        <td>@(z.PersonAhvNummer is null ? "–" : $"{z.PersonName} {z.PersonVorname}, {z.PersonAhvNummer}")</td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    }
+}

@@ -1,0 +1,29 @@
+@page "/anmelden"
+@attribute [Microsoft.AspNetCore.Authorization.AllowAnonymous]
+
+<PageTitle>Anmelden · NAD</PageTitle>
+
+<h1>Anmelden</h1>
+
+<form method="post" action="/konto/anmelden" data-enhance="false" class="anmelden">
+    <AntiforgeryToken />
+    <input type="hidden" name="returnUrl" value="@ReturnUrl" />
+    @if (Fehler == 1)
+    {
+        <div class="alert alert-danger" role="alert">Benutzername oder Passwort ist falsch.</div>
+    }
+    <div class="mb-3">
+        <label for="benutzername" class="form-label">Benutzername</label>
+        <input id="benutzername" name="benutzername" class="form-control" autocomplete="username" required />
+    </div>
+    <div class="mb-3">
+        <label for="passwort" class="form-label">Passwort</label>
+        <input id="passwort" name="passwort" type="password" class="form-control" autocomplete="current-password" required />
+    </div>
+    <button type="submit" class="btn btn-primary">Anmelden</button>
+</form>
+
+@code {
+    [SupplyParameterFromQuery] private string? ReturnUrl { get; set; }
+    [SupplyParameterFromQuery] private int? Fehler { get; set; }
+}

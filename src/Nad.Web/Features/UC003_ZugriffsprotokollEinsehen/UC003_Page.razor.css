@@ -1,0 +1,19 @@
+.filter {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1rem;
+    align-items: flex-start;
+    margin-bottom: 1.5rem;
+}
+
+.filter-feld {
+    min-width: 12rem;
+}
+
+.filter-aktion {
+    align-self: flex-end;
+}
+
+.anzahl, .leer {
+    font-weight: 600;
+}

@@ -1,0 +1,104 @@
+# Use Case: Adresse abfragen
+
+## Übersicht
+
+**Use-Case-ID:** UC-002  
+**Use-Case-Name:** Adresse abfragen  
+**Primärer Akteur:** Sachbearbeitende  
+**Ziel:** Die Sachbearbeitende erhält die aktuelle Wohnadresse und die Wohnsitzgemeinde einer Person für einen zulässigen Zweck ihrer berechtigten Stelle.  
+**Auslösendes Ereignis:** Die Sachbearbeitende will eine Person für einen Auftrag ihrer berechtigten Stelle erreichen.  
+**Status:** Entwurf  
+
+**Anforderungen:** [FR-003, FR-004, FR-005, FR-006, NFR-002, C-001](../requirements.md)  
+**Schichten:** UI  
+**Mockup:** [Maske «Adresse abfragen»](../mockups/uc-002-adresse-abfragen.md)  
+
+## Vorbedingungen
+
+- Die Sachbearbeitende ist angemeldet und gehört einer berechtigten Stelle an.
+- Der berechtigten Stelle ist mindestens ein Zweck zugeordnet.
+
+## Hauptablauf
+
+1. Die Sachbearbeitende öffnet die Abfrage.
+2. Das System zeigt die zulässigen Zwecke ihrer berechtigten Stelle zur Auswahl.
+3. Die Sachbearbeitende wählt den Zweck und gibt die AHV-Nummer der Person ein.
+4. Die Sachbearbeitende startet die Abfrage.
+5. Das System prüft die Identifikationsmerkmale.
+6. Das System sucht die Personen, die zu den Identifikationsmerkmalen passen, und findet genau einen Treffer.
+7. Das System schreibt einen Protokolleintrag.
+8. Das System zeigt Name, Vorname, Geburtsdatum, Wohnadresse, Wohnsitzgemeinde und Stichtag der Person.
+
+## Alternativabläufe
+
+### A1: Suche mit Name, Vorname und Geburtsdatum
+
+**Auslöser:** Die Sachbearbeitende kennt die AHV-Nummer nicht (Schritt 3)  
+**Ablauf:**
+
+1. Die Sachbearbeitende wählt den Zweck und gibt Name, Vorname und Geburtsdatum der Person ein.
+2. Der Use Case wird bei Schritt 4 fortgesetzt.
+
+### A2: Ungültige Identifikationsmerkmale
+
+**Auslöser:** Kein Zweck ist gewählt, die Identifikationsmerkmale sind unvollständig oder die AHV-Nummer ist ungültig (Schritt 5)  
+**Ablauf:**
+
+1. Das System zeigt bei jedem betroffenen Feld, was fehlt oder ungültig ist, und schreibt keinen Protokolleintrag.
+2. Der Use Case wird bei Schritt 3 fortgesetzt.
+
+### A3: Kein Treffer
+
+**Auslöser:** Keine Person passt zu den Identifikationsmerkmalen (Schritt 6)  
+**Ablauf:**
+
+1. Das System schreibt einen Protokolleintrag mit null Treffern.
+2. Das System meldet «Keine Person gefunden».
+3. Der Use Case endet.
+
+### A4: Mehrere Treffer
+
+**Auslöser:** Mehr als eine Person passt zu den Identifikationsmerkmalen (Schritt 6)  
+**Ablauf:**
+
+1. Das System schreibt einen Protokolleintrag mit der Anzahl Treffer.
+2. Das System meldet die Anzahl Treffer und verlangt die AHV-Nummer, ohne Daten einer Person zu zeigen.
+3. Der Use Case wird bei Schritt 3 fortgesetzt.
+
+### A5: Person ist weggezogen
+
+**Auslöser:** Der Wohnsitzstatus der gefundenen Person ist «Weggezogen» (Schritt 8)  
+**Ablauf:**
+
+1. Das System zeigt die Daten der Person mit dem Hinweis «Weggezogen am <Stichtag>, neue Wohnsitzgemeinde unbekannt»; Wohnadresse und Wohnsitzgemeinde sind als letzte bekannte Werte gekennzeichnet.
+2. Der Use Case endet.
+
+## Nachbedingungen
+
+### Erfolgsfall
+
+- Die Sachbearbeitende sieht die Wohnadresse und die Wohnsitzgemeinde genau einer Person.
+- Ein Protokolleintrag mit Zeitpunkt, Sachbearbeitender, berechtigter Stelle, Zweck, Identifikationsmerkmalen, Anzahl Treffer und gefundener Person ist gespeichert.
+
+### Fehlerfall
+
+- Jede durchgeführte Suche ist protokolliert, auch ohne Treffer oder mit mehreren Treffern.
+- Ohne genau einen Treffer sieht die Sachbearbeitende keine Daten einer Person.
+
+## Geschäftsregeln
+
+### BR-001: Zweckbindung
+
+Eine Sachbearbeitende kann nur die Zwecke wählen, die ihrer berechtigten Stelle zugeordnet sind. Ohne Zweck findet keine Suche statt.
+
+### BR-002: Identifikationsmerkmale
+
+Gesucht wird entweder mit der AHV-Nummer oder mit Name, Vorname und Geburtsdatum zusammen. Die AHV-Nummer muss gültig sein (UC-001 BR-002). Name und Vorname werden ohne Unterschied von Gross- und Kleinschreibung verglichen.
+
+### BR-003: Daten nur bei genau einem Treffer
+
+Das System zeigt die Daten einer Person nur, wenn genau eine Person zu den Identifikationsmerkmalen passt. Bei mehreren Treffern zeigt es nur deren Anzahl.
+
+### BR-004: Jede Suche wird protokolliert
+
+Jede durchgeführte Suche erzeugt genau einen Protokolleintrag mit Zeitpunkt, Sachbearbeitender, berechtigter Stelle, Zweck, Identifikationsmerkmalen und Anzahl Treffer; bei genau einem Treffer zusätzlich mit der gefundenen Person. Eine zurückgewiesene Eingabe (A2) ist keine Suche.

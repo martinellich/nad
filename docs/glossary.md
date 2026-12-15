@@ -15,7 +15,7 @@
 | Stichtag                 | Datum, ab dem eine Adressmutation gilt (Datum von Zuzug, Umzug oder Wegzug).                                                 | Gültigkeitsdatum       |
 | Berechtigte Stelle       | Behörde von Bund, Kanton oder Gemeinde, die für bestimmte gesetzliche Zwecke Adressen abfragen darf.                         | Kunde, Mandant         |
 | Sachbearbeitende         | Person, die im Auftrag einer berechtigten Stelle Abfragen im NAD durchführt.                                                 |                        |
-| Zweck                    | Gesetzlicher Auftrag, für den eine berechtigte Stelle eine Abfrage durchführt; jede Stelle darf nur ihre zulässigen Zwecke angeben. | Grund                  |
+| Zweck                    | Gesetzlicher Auftrag, für den eine berechtigte Stelle eine Abfrage durchführt; jede Stelle darf nur ihre zulässigen Zwecke angeben. |                        |
 | Abfrage                  | Suche einer Sachbearbeitenden nach einer Person mit Identifikationsmerkmalen und Zweck, die protokolliert wird.               |                        |
 | Treffer                  | Person, deren Daten zu den Identifikationsmerkmalen einer Abfrage passen.                                                    |                        |
 | Protokolleintrag         | Unveränderbarer Eintrag über eine Abfrage: Zeitpunkt, berechtigte Stelle, Sachbearbeitende, Zweck, Identifikationsmerkmale und Anzahl Treffer. | Log, Logeintrag        |

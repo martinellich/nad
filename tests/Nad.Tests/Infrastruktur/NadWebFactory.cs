@@ -17,6 +17,7 @@ public sealed class NadWebFactory(string verbindung) : WebApplicationFactory<Pro
     protected override void ConfigureWebHost(IWebHostBuilder builder)
     {
         builder.UseEnvironment("Test");
+        builder.UseStaticWebAssets(); // blazor.web.js und CSS auch ausserhalb von Development
         builder.ConfigureAppConfiguration((_, c) => c.AddInMemoryCollection(new Dictionary<string, string?>
         {
             ["ConnectionStrings:Nad"] = verbindung,

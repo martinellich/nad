@@ -170,6 +170,14 @@ public sealed class UC003ZugriffsprotokollEinsehenHandlerTest(PostgresFixture po
     }
 
     [Fact]
+    [UseCase("UC-003", Scenario = "A1: Keine Berechtigung", Requirements = ["NFR-002"])]
+    public async Task VerweigertNichtAngemeldetenDenZugriff()
+    {
+        await Assert.ThrowsAsync<UnauthorizedAccessException>(() =>
+            handler.HandleAsync(new UC003_Query(new System.Security.Claims.ClaimsPrincipal()), CancellationToken.None));
+    }
+
+    [Fact]
     [UseCase("UC-003", Scenario = "A2: Keine Protokolleinträge zu den Filtern")]
     public async Task FindetKeineEintraegeZuDenFiltern()
     {

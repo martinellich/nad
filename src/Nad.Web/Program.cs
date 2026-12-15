@@ -23,7 +23,7 @@ builder.Services.AddAuthentication(CookieAuthenticationDefaults.AuthenticationSc
     .AddCookie(o =>
     {
         o.LoginPath = "/anmelden";
-        o.AccessDeniedPath = "/";
+        o.AccessDeniedPath = "/kein-zugriff";
         o.Cookie.Name = "nad";
         o.Cookie.HttpOnly = true;
         o.Cookie.SecurePolicy = CookieSecurePolicy.Always;

@@ -12,7 +12,7 @@ public sealed class UC001_Validator : AbstractValidator<UC001_Command>
         RuleFor(c => c.BfsNummer).NotNull().WithMessage("BFS-Gemeindenummer fehlt.");
         RuleFor(c => c.Mutationsart).NotEmpty().WithMessage("Mutationsart fehlt.");
         RuleFor(c => c.Mutationsart)
-            .Must(m => Enum.TryParse<Mutationsart>(m, ignoreCase: false, out _))
+            .Must(m => Enum.GetNames<Mutationsart>().Contains(m))
             .When(c => !string.IsNullOrEmpty(c.Mutationsart))
             .WithMessage("Mutationsart ist nicht Zuzug, Umzug oder Wegzug.");
         RuleFor(c => c.Stichtag).NotNull().WithMessage("Stichtag fehlt.");

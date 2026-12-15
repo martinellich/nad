@@ -22,6 +22,7 @@ public sealed class UC003ZugriffsprotokollEinsehenTest(PostgresFixture postgres)
         var auth = AddAuthorization();
         auth.SetAuthorized("Daniel Weber");
         auth.SetRoles("Datenschutzverantwortliche");
+        Renderer.SetRendererInfo(new Microsoft.AspNetCore.Components.RendererInfo("Server", isInteractive: true));
 
         await using var db = new NadDbContext(options);
         anna = new Person

@@ -1,5 +1,6 @@
 using Microsoft.AspNetCore.Authentication;
 using Microsoft.AspNetCore.Authentication.Cookies;
+using Microsoft.AspNetCore.Antiforgery;
 
 namespace Nad.Web.Anmeldung;
 
@@ -7,8 +8,9 @@ public static class AnmeldungEndpoints
 {
     public static void MapAnmeldung(this WebApplication app)
     {
-        app.MapPost("/konto/anmelden", async (HttpContext http, DemoAnmeldung anmeldung, CancellationToken ct) =>
+        app.MapPost("/konto/anmelden", async (HttpContext http, DemoAnmeldung anmeldung, IAntiforgery antiforgery, CancellationToken ct) =>
         {
+            await antiforgery.ValidateRequestAsync(http);
             var form = await http.Request.ReadFormAsync(ct);
             var benutzer = await anmeldung.PruefenAsync(form["benutzername"], form["passwort"], ct);
             var zurueck = form["returnUrl"].ToString();
@@ -20,8 +22,9 @@ public static class AnmeldungEndpoints
             return Results.LocalRedirect(zurueck);
         });
 
-        app.MapPost("/konto/abmelden", async (HttpContext http) =>
+        app.MapPost("/konto/abmelden", async (HttpContext http, IAntiforgery antiforgery) =>
         {
+            await antiforgery.ValidateRequestAsync(http);
             await http.SignOutAsync(CookieAuthenticationDefaults.AuthenticationScheme);
             return Results.LocalRedirect("/anmelden");
         });

@@ -118,7 +118,7 @@ public sealed class UC001AdressmutationUebernehmenHandlerTest(PostgresFixture po
     }
 
     [Fact]
-    [UseCase("UC-001", Scenario = "A1: Unvollständige oder ungültige Adressmutation", BusinessRules = ["BR-001"])]
+    [UseCase("UC-001", BusinessRules = ["BR-001"])]
     public async Task UebernimmtZuzugOhneHausnummer()
     {
         var result = await handler.HandleAsync(Zuzug(hausnummer: null), CancellationToken.None);
@@ -140,11 +140,16 @@ public sealed class UC001AdressmutationUebernehmenHandlerTest(PostgresFixture po
         Assert.Equal(Wohnsitzstatus.Wohnhaft, (await PersonAsync())!.WohnsitzStatus);
     }
 
-    [Fact]
+    [Theory]
+    [InlineData("Domizilwechsel")]
+    [InlineData("0")]
+    [InlineData("5")]
+    [InlineData("Zuzug,Wegzug")]
+    [InlineData("zuzug")]
     [UseCase("UC-001", Scenario = "A1: Unvollständige oder ungültige Adressmutation", BusinessRules = ["BR-001"])]
-    public async Task WeistUnbekannteMutationsartZurueck()
+    public async Task WeistUnbekannteMutationsartZurueck(string art)
     {
-        var result = await handler.HandleAsync(Zuzug() with { Mutationsart = "Domizilwechsel" }, CancellationToken.None);
+        var result = await handler.HandleAsync(Zuzug() with { Mutationsart = art, Strasse = null, Postleitzahl = null, Ort = null }, CancellationToken.None);
 
         Assert.Equal(["Mutationsart ist nicht Zuzug, Umzug oder Wegzug."], result.Gruende);
     }
@@ -406,6 +411,18 @@ public sealed class UC001AdressmutationUebernehmenHandlerTest(PostgresFixture po
         await handler.HandleAsync(Umzug() with { Name = "Muster-Keller" }, CancellationToken.None);
 
         Assert.Equal("Muster-Keller", (await PersonAsync())!.Name);
+    }
+
+    [Fact]
+    [UseCase("UC-001", Requirements = ["NFR-002"])]
+    public async Task EinwohnerregisterOhneGemeindeDarfNichtLiefern()
+    {
+        var ohneGemeinde = new System.Security.Claims.ClaimsPrincipal(new System.Security.Claims.ClaimsIdentity(
+            [new(System.Security.Claims.ClaimTypes.Role, "Einwohnerregister")], "Test"));
+
+        await Assert.ThrowsAsync<UnauthorizedAccessException>(() =>
+            handler.HandleAsync(Zuzug(user: ohneGemeinde), CancellationToken.None));
+        Assert.Null(await PersonAsync());
     }
 
     [Fact]

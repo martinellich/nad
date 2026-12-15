@@ -41,7 +41,7 @@
         }
     </div>
     <div class="filter-feld filter-aktion">
-        <button class="btn btn-primary" @onclick="Filtern" disabled="@laedt">Filtern</button>
+        <button class="btn btn-primary" @onclick="Filtern" disabled="@(laedt || !RendererInfo.IsInteractive)">Filtern</button>
     </div>
 </section>
 

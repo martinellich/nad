@@ -69,6 +69,7 @@ public sealed class UC001_Handler(
         }
 
         // Schritt 4: Wirksamkeit prüfen.
+        // UC-001 BR-004: Die erste Adressmutation einer neu erfassten Person ist immer wirksam.
         var wirksam = neu || IstWirksam(person, art, stichtag, gemeinde);
 
         if (wirksam)

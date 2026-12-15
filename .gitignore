@@ -9,3 +9,8 @@ src/main/frontend/generated/
 src/main/bundles/
 *.log
 .DS_Store
+bin/
+obj/
+TestResults/
+*.user
+.vs/

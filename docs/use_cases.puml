@@ -6,9 +6,9 @@ actor "Sachbearbeitende" as sachbearbeitende
 actor "Datenschutzverantwortliche" as datenschutz
 
 rectangle "Nationaler Adressdienst (NAD)" {
-    usecase "UC-001\nAdressmutation übernehmen" as UC001 #PaleTurquoise
+    usecase "UC-001\nAdressmutation übernehmen" as UC001 #Thistle
     usecase "UC-002\nAdresse abfragen" as UC002
-    usecase "UC-003\nZugriffsprotokoll einsehen" as UC003 #PaleTurquoise
+    usecase "UC-003\nZugriffsprotokoll einsehen" as UC003 #Thistle
 }
 
 register --> UC001
@@ -26,7 +26,7 @@ note right of UC003
 end note
 
 legend right
-  |<#PaleTurquoise>| Status: Genehmigt |
+  |<#Thistle>| Status: Implementiert |
 endlegend
 
 @enduml

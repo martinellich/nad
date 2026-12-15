@@ -7,7 +7,7 @@
 **Primärer Akteur:** Einwohnerregister  
 **Ziel:** Der NAD übernimmt die Adressmutation einer Person, damit berechtigte Stellen ihre aktuelle Wohnadresse und Wohnsitzgemeinde erhalten.  
 **Auslösendes Ereignis:** Ein Einwohnerregister liefert eine Adressmutation (Zuzug, Umzug oder Wegzug).  
-**Status:** Genehmigt  
+**Status:** Implementiert  
 
 **Anforderungen:** [FR-001, FR-002, NFR-002, C-005, C-006](../requirements.md)  
 **Schichten:** API  

@@ -7,7 +7,7 @@
 **Primärer Akteur:** Datenschutzverantwortliche  
 **Ziel:** Die Datenschutzverantwortliche sieht, welche berechtigte Stelle wann und zu welchem Zweck nach einer Person gesucht hat, und kann so die Rechtmässigkeit der Zugriffe prüfen.  
 **Auslösendes Ereignis:** Die Datenschutzverantwortliche will Zugriffe prüfen, zum Beispiel für ein Audit oder eine Anfrage der Aufsicht.  
-**Status:** Genehmigt  
+**Status:** Implementiert  
 
 **Anforderungen:** [FR-007, NFR-002, NFR-003](../requirements.md)  
 **Schichten:** UI  

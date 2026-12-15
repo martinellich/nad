@@ -10,7 +10,8 @@ public sealed class UC001_Validator : AbstractValidator<UC001_Command>
     {
         // UC-001 BR-001: BFS-Gemeindenummer, Mutationsart, Stichtag, AHV-Nummer, Name, Vorname, Geburtsdatum sind Pflicht.
         RuleFor(c => c.BfsNummer).NotNull().WithMessage("BFS-Gemeindenummer fehlt.");
-        RuleFor(c => c.Mutationsart).NotEmpty().WithMessage("Mutationsart fehlt.")
+        RuleFor(c => c.Mutationsart).NotEmpty().WithMessage("Mutationsart fehlt.");
+        RuleFor(c => c.Mutationsart)
             .Must(m => Enum.TryParse<Mutationsart>(m, ignoreCase: false, out _))
             .When(c => !string.IsNullOrEmpty(c.Mutationsart))
             .WithMessage("Mutationsart ist nicht Zuzug, Umzug oder Wegzug.");

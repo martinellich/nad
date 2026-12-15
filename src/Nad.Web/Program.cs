@@ -46,7 +46,9 @@ if (!app.Environment.IsDevelopment())
     app.UseExceptionHandler("/Error", createScopeForErrors: true);
     app.UseHsts();
 }
-app.UseStatusCodePagesWithReExecute("/not-found", createScopeForStatusCodePages: true);
+// Status-Seiten nur für die Masken; die Schnittstelle antwortet mit ihrem Statuscode (401, 403, 422).
+app.UseWhen(c => !c.Request.Path.StartsWithSegments("/api"),
+    b => b.UseStatusCodePagesWithReExecute("/not-found", createScopeForStatusCodePages: true));
 app.UseHttpsRedirection();
 
 app.UseAuthentication();

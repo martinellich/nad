@@ -1,0 +1,128 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<bpmn:definitions xmlns:bpmn="http://www.omg.org/spec/BPMN/20100524/MODEL" id="Definitions_BP-001" targetNamespace="http://bpmn.io/schema/bpmn" xmlns:bpmndi="http://www.omg.org/spec/BPMN/20100524/DI" xmlns:dc="http://www.omg.org/spec/DD/20100524/DC" xmlns:di="http://www.omg.org/spec/DD/20100524/DI">
+  <bpmn:collaboration id="Collaboration_BP-001">
+    <bpmn:participant id="Participant_NAD" name="Nationaler Adressdienst (NAD)" processRef="BP-001" />
+  </bpmn:collaboration>
+  <bpmn:process id="BP-001" name="Von der Adressmutation bis zur Prüfung des Zugriffs" isExecutable="false">
+    <bpmn:documentation>Goal: Eine Adressmutation steht berechtigten Stellen zur Verfügung, und jede Abfrage danach ist nachvollziehbar.
+Trigger: Ein Einwohnerregister liefert eine Adressmutation.
+Requirements: FR-001, FR-002, FR-003, FR-004, FR-005, FR-006, FR-007
+Status: Draft</bpmn:documentation>
+    <bpmn:laneSet id="LaneSet_BP-001">
+      <bpmn:lane id="Lane_Einwohnerregister" name="Einwohnerregister">
+        <bpmn:flowNodeRef>StartEvent_AdressmutationGeliefert</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Activity_AdressmutationUebernehmen</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Gateway_Uebernommen</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>EndEvent_Zurueckgewiesen</bpmn:flowNodeRef>
+      </bpmn:lane>
+      <bpmn:lane id="Lane_Sachbearbeitende" name="Sachbearbeitende">
+        <bpmn:flowNodeRef>Event_AdresseBenoetigt</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Activity_AdresseAbfragen</bpmn:flowNodeRef>
+      </bpmn:lane>
+      <bpmn:lane id="Lane_Datenschutzverantwortliche" name="Datenschutzverantwortliche">
+        <bpmn:flowNodeRef>Event_PruefungVerlangt</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Activity_ZugriffsprotokollEinsehen</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>EndEvent_ZugriffNachvollzogen</bpmn:flowNodeRef>
+      </bpmn:lane>
+    </bpmn:laneSet>
+    <bpmn:startEvent id="StartEvent_AdressmutationGeliefert" name="Adressmutation geliefert" />
+    <bpmn:serviceTask id="Activity_AdressmutationUebernehmen" name="UC-001 Adressmutation übernehmen" />
+    <bpmn:exclusiveGateway id="Gateway_Uebernommen" name="Adressmutation übernommen?" />
+    <bpmn:endEvent id="EndEvent_Zurueckgewiesen" name="Adressmutation zurückgewiesen" />
+    <bpmn:intermediateCatchEvent id="Event_AdresseBenoetigt" name="Adresse benötigt">
+      <bpmn:messageEventDefinition id="MessageEventDefinition_AdresseBenoetigt" />
+    </bpmn:intermediateCatchEvent>
+    <bpmn:userTask id="Activity_AdresseAbfragen" name="UC-002 Adresse abfragen" />
+    <bpmn:intermediateCatchEvent id="Event_PruefungVerlangt" name="Prüfung des Zugriffs verlangt">
+      <bpmn:messageEventDefinition id="MessageEventDefinition_PruefungVerlangt" />
+    </bpmn:intermediateCatchEvent>
+    <bpmn:userTask id="Activity_ZugriffsprotokollEinsehen" name="UC-003 Zugriffsprotokoll einsehen" />
+    <bpmn:endEvent id="EndEvent_ZugriffNachvollzogen" name="Zugriff nachvollzogen" />
+    <bpmn:sequenceFlow id="Flow_Geliefert" sourceRef="StartEvent_AdressmutationGeliefert" targetRef="Activity_AdressmutationUebernehmen" />
+    <bpmn:sequenceFlow id="Flow_Geprueft" sourceRef="Activity_AdressmutationUebernehmen" targetRef="Gateway_Uebernommen" />
+    <bpmn:sequenceFlow id="Flow_Uebernommen_Ja" name="ja" sourceRef="Gateway_Uebernommen" targetRef="Event_AdresseBenoetigt" />
+    <bpmn:sequenceFlow id="Flow_Uebernommen_Nein" name="nein" sourceRef="Gateway_Uebernommen" targetRef="EndEvent_Zurueckgewiesen" />
+    <bpmn:sequenceFlow id="Flow_Benoetigt" sourceRef="Event_AdresseBenoetigt" targetRef="Activity_AdresseAbfragen" />
+    <bpmn:sequenceFlow id="Flow_Abgefragt" sourceRef="Activity_AdresseAbfragen" targetRef="Event_PruefungVerlangt" />
+    <bpmn:sequenceFlow id="Flow_Verlangt" sourceRef="Event_PruefungVerlangt" targetRef="Activity_ZugriffsprotokollEinsehen" />
+    <bpmn:sequenceFlow id="Flow_Eingesehen" sourceRef="Activity_ZugriffsprotokollEinsehen" targetRef="EndEvent_ZugriffNachvollzogen" />
+  </bpmn:process>
+  <bpmndi:BPMNDiagram id="BPMNDiagram_1">
+    <bpmndi:BPMNPlane id="BPMNPlane_1" bpmnElement="Collaboration_BP-001">
+      <bpmndi:BPMNShape id="Participant_NAD_di" bpmnElement="Participant_NAD" isHorizontal="true">
+        <dc:Bounds x="160" y="80" width="1278" height="360" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Lane_Einwohnerregister_di" bpmnElement="Lane_Einwohnerregister" isHorizontal="true">
+        <dc:Bounds x="190" y="80" width="1248" height="120" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Lane_Sachbearbeitende_di" bpmnElement="Lane_Sachbearbeitende" isHorizontal="true">
+        <dc:Bounds x="190" y="200" width="1248" height="120" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Lane_Datenschutzverantwortliche_di" bpmnElement="Lane_Datenschutzverantwortliche" isHorizontal="true">
+        <dc:Bounds x="190" y="320" width="1248" height="120" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="StartEvent_AdressmutationGeliefert_di" bpmnElement="StartEvent_AdressmutationGeliefert">
+        <dc:Bounds x="302" y="122" width="36" height="36" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Activity_AdressmutationUebernehmen_di" bpmnElement="Activity_AdressmutationUebernehmen">
+        <dc:Bounds x="420" y="100" width="100" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Gateway_Uebernommen_di" bpmnElement="Gateway_Uebernommen" isMarkerVisible="true">
+        <dc:Bounds x="595" y="115" width="50" height="50" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="EndEvent_Zurueckgewiesen_di" bpmnElement="EndEvent_Zurueckgewiesen">
+        <dc:Bounds x="752" y="122" width="36" height="36" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Event_AdresseBenoetigt_di" bpmnElement="Event_AdresseBenoetigt">
+        <dc:Bounds x="752" y="242" width="36" height="36" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Activity_AdresseAbfragen_di" bpmnElement="Activity_AdresseAbfragen">
+        <dc:Bounds x="870" y="220" width="100" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Event_PruefungVerlangt_di" bpmnElement="Event_PruefungVerlangt">
+        <dc:Bounds x="1052" y="362" width="36" height="36" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Activity_ZugriffsprotokollEinsehen_di" bpmnElement="Activity_ZugriffsprotokollEinsehen">
+        <dc:Bounds x="1170" y="340" width="100" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="EndEvent_ZugriffNachvollzogen_di" bpmnElement="EndEvent_ZugriffNachvollzogen">
+        <dc:Bounds x="1352" y="362" width="36" height="36" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNEdge id="Flow_Geliefert_di" bpmnElement="Flow_Geliefert">
+        <di:waypoint x="338" y="140" />
+        <di:waypoint x="420" y="140" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_Geprueft_di" bpmnElement="Flow_Geprueft">
+        <di:waypoint x="520" y="140" />
+        <di:waypoint x="595" y="140" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_Uebernommen_Ja_di" bpmnElement="Flow_Uebernommen_Ja">
+        <di:waypoint x="620" y="165" />
+        <di:waypoint x="620" y="260" />
+        <di:waypoint x="752" y="260" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_Uebernommen_Nein_di" bpmnElement="Flow_Uebernommen_Nein">
+        <di:waypoint x="645" y="140" />
+        <di:waypoint x="752" y="140" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_Benoetigt_di" bpmnElement="Flow_Benoetigt">
+        <di:waypoint x="788" y="260" />
+        <di:waypoint x="870" y="260" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_Abgefragt_di" bpmnElement="Flow_Abgefragt">
+        <di:waypoint x="970" y="260" />
+        <di:waypoint x="1011" y="260" />
+        <di:waypoint x="1011" y="380" />
+        <di:waypoint x="1052" y="380" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_Verlangt_di" bpmnElement="Flow_Verlangt">
+        <di:waypoint x="1088" y="380" />
+        <di:waypoint x="1170" y="380" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_Eingesehen_di" bpmnElement="Flow_Eingesehen">
+        <di:waypoint x="1270" y="380" />
+        <di:waypoint x="1352" y="380" />
+      </bpmndi:BPMNEdge>
+    </bpmndi:BPMNPlane>
+  </bpmndi:BPMNDiagram>
+</bpmn:definitions>

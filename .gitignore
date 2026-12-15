@@ -1,0 +1,11 @@
+# Ausschreibungsunterlagen und Präsentation gehören nicht ins Demo-Repository
+input/
+praesentation/
+.playwright-mcp/
+.idea/
+target/
+node_modules/
+src/main/frontend/generated/
+src/main/bundles/
+*.log
+.DS_Store

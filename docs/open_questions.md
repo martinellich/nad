@@ -85,3 +85,15 @@ Das ADG erlaubt die Qualitätssicherung mit weiteren Datenquellen. Welche das si
 **Status:** Open  
 
 Offen ist, ob eine Person Auskunft über die Abfragen zu ihrer Adresse erhält und auf welchem Weg.
+
+## OQ-009: Wer erfasst Gemeinden und Benutzer, und gibt es kantonale Einwohnerregister?
+
+**Element:** UC-001  
+**Raised by:** /use-case-spec, 2026-12-15  
+**Blocking:** No  
+**Status:** Open  
+**Assumed:** Die Gemeinden kommen aus dem amtlichen Gemeindeverzeichnis des BFS, die Benutzer werden als Stammdaten eingespielt; jedes Einwohnerregister liefert für genau eine Gemeinde.  
+
+Kein Use Case erfasst Gemeinden, Einwohnerregister, Sachbearbeitende oder Datenschutzverantwortliche. Offen ist auch,
+ob ein kantonales Register für mehrere Gemeinden liefert; dann müsste ein Einwohnerregister mehreren Gemeinden
+zugeordnet sein (UC-001 BR-003).

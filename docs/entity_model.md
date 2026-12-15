@@ -10,6 +10,7 @@ erDiagram
     BERECHTIGTE_STELLE ||--o{ STELLE_ZWECK : "darf abfragen für"
     ZWECK ||--o{ STELLE_ZWECK : "ist zulässig für"
     BERECHTIGTE_STELLE |o--o{ BENUTZER : "beschäftigt"
+    GEMEINDE |o--o{ BENUTZER : "betreibt Einwohnerregister"
     BENUTZER ||--o{ PROTOKOLLEINTRAG : "löst aus"
     BERECHTIGTE_STELLE ||--o{ PROTOKOLLEINTRAG : "ist verantwortlich für"
     ZWECK ||--o{ PROTOKOLLEINTRAG : "begründet"
@@ -101,19 +102,22 @@ Zuordnung der Zwecke, für die eine berechtigte Stelle abfragen darf.
 
 ### BENUTZER
 
-Angemeldete Person: Sachbearbeitende einer berechtigten Stelle oder Datenschutzverantwortliche des BFS.
+Angemeldeter Benutzer: Sachbearbeitende einer berechtigten Stelle, Datenschutzverantwortliche des BFS oder Einwohnerregister einer Gemeinde.
 
 | Attribute             | Description                                   | Data Type | Length/Precision | Validation Rules                                       |
 |-----------------------|-----------------------------------------------|-----------|------------------|--------------------------------------------------------|
 | id                    | Eindeutige Kennung                            | Long      | 19               | Primary Key, Sequence                                  |
 | benutzername          | Anmeldename                                   | String    | 50               | Not Null, Unique                                       |
 | name                  | Vor- und Nachname                             | String    | 200              | Not Null                                               |
-| rolle                 | Rolle im NAD                                  | String    | 30               | Not Null, Values: Sachbearbeitende, Datenschutzverantwortliche |
+| rolle                 | Rolle im NAD                                  | String    | 30               | Not Null, Values: Sachbearbeitende, Datenschutzverantwortliche, Einwohnerregister |
 | berechtigte_stelle_id | Berechtigte Stelle der Sachbearbeitenden      | Long      | 19               | Optional, Foreign Key (BERECHTIGTE_STELLE.id)          |
+| bfs_nummer            | Gemeinde des Einwohnerregisters               | Integer   | 10               | Optional, Foreign Key (GEMEINDE.bfs_nummer)            |
 
 #### Constraints
 
-- Eine Sachbearbeitende gehört genau einer berechtigten Stelle an; eine Datenschutzverantwortliche gehört keiner an.
+- Eine Sachbearbeitende gehört genau einer berechtigten Stelle an und keiner Gemeinde.
+- Ein Einwohnerregister gehört genau einer Gemeinde an und keiner berechtigten Stelle.
+- Eine Datenschutzverantwortliche gehört weder einer berechtigten Stelle noch einer Gemeinde an.
 
 ### PROTOKOLLEINTRAG
 

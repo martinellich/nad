@@ -5,7 +5,7 @@
 **Use-Case-ID:** UC-002  
 **Use-Case-Name:** Adresse abfragen  
 **Primärer Akteur:** Sachbearbeitende  
-**Ziel:** Die Sachbearbeitende erhält die aktuelle Wohnadresse und die Wohnsitzgemeinde einer Person für einen zulässigen Zweck ihrer berechtigten Stelle.  
+**Ziel:** Die Sachbearbeitende erhält die aktuelle oder, nach einem Wegzug, die letzte bekannte Wohnadresse und Wohnsitzgemeinde einer Person für einen zulässigen Zweck ihrer berechtigten Stelle.  
 **Auslösendes Ereignis:** Die Sachbearbeitende will eine Person für einen Auftrag ihrer berechtigten Stelle erreichen.  
 **Status:** Entwurf  
 
@@ -20,9 +20,9 @@
 
 ## Hauptablauf
 
-1. Die Sachbearbeitende öffnet die Abfrage.
+1. Die Sachbearbeitende öffnet die Maske «Adresse abfragen».
 2. Das System zeigt die zulässigen Zwecke ihrer berechtigten Stelle zur Auswahl.
-3. Die Sachbearbeitende wählt den Zweck und gibt die AHV-Nummer der Person ein.
+3. Die Sachbearbeitende wählt den Zweck, wählt die Suche mit AHV-Nummer und gibt die AHV-Nummer der Person ein.
 4. Die Sachbearbeitende startet die Abfrage.
 5. Das System prüft die Identifikationsmerkmale.
 6. Das System sucht die Personen, die zu den Identifikationsmerkmalen passen, und findet genau einen Treffer.
@@ -36,7 +36,7 @@
 **Auslöser:** Die Sachbearbeitende kennt die AHV-Nummer nicht (Schritt 3)  
 **Ablauf:**
 
-1. Die Sachbearbeitende wählt den Zweck und gibt Name, Vorname und Geburtsdatum der Person ein.
+1. Die Sachbearbeitende wählt den Zweck, wählt die Suche mit Name, Vorname und Geburtsdatum und gibt diese drei Angaben ein.
 2. Der Use Case wird bei Schritt 4 fortgesetzt.
 
 ### A2: Ungültige Identifikationsmerkmale
@@ -62,7 +62,7 @@
 **Ablauf:**
 
 1. Das System schreibt einen Protokolleintrag mit der Anzahl Treffer.
-2. Das System meldet die Anzahl Treffer und verlangt die AHV-Nummer, ohne Daten einer Person zu zeigen.
+2. Das System meldet die Anzahl Treffer und verlangt die AHV-Nummer oder genauere Identifikationsmerkmale, ohne Daten einer Person zu zeigen.
 3. Der Use Case wird bei Schritt 3 fortgesetzt.
 
 ### A5: Person ist weggezogen
@@ -77,7 +77,7 @@
 
 ### Erfolgsfall
 
-- Die Sachbearbeitende sieht die Wohnadresse und die Wohnsitzgemeinde genau einer Person.
+- Die Sachbearbeitende sieht die Wohnadresse und die Wohnsitzgemeinde genau einer Person; nach einem Wegzug sind sie als letzte bekannte Werte gekennzeichnet.
 - Ein Protokolleintrag mit Zeitpunkt, Sachbearbeitender, berechtigter Stelle, Zweck, Identifikationsmerkmalen, Anzahl Treffer und gefundener Person ist gespeichert.
 
 ### Fehlerfall
@@ -93,7 +93,7 @@ Eine Sachbearbeitende kann nur die Zwecke wählen, die ihrer berechtigten Stelle
 
 ### BR-002: Identifikationsmerkmale
 
-Gesucht wird entweder mit der AHV-Nummer oder mit Name, Vorname und Geburtsdatum zusammen. Die AHV-Nummer muss gültig sein (UC-001 BR-002). Name und Vorname werden ohne Unterschied von Gross- und Kleinschreibung verglichen.
+Die Sachbearbeitende wählt eine von zwei Suchen: mit der AHV-Nummer, oder mit Name, Vorname und Geburtsdatum zusammen. Es zählen nur die Angaben der gewählten Suche; nur sie werden gesucht und protokolliert. Die AHV-Nummer muss gültig sein (UC-001 BR-002). Name und Vorname werden ohne Unterschied von Gross- und Kleinschreibung verglichen.
 
 ### BR-003: Daten nur bei genau einem Treffer
 

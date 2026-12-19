@@ -1,0 +1,122 @@
+@page "/adresse-abfragen"
+@rendermode InteractiveServer
+@attribute [Authorize(Roles = "Sachbearbeitende")]
+
+<PageTitle>Adresse abfragen · NAD</PageTitle>
+
+<h1>Adresse abfragen</h1>
+
+@if (zwecke is null)
+{
+    <p aria-live="polite">Zwecke werden geladen …</p>
+}
+else
+{
+    <form class="abfrage" @onsubmit="Abfragen" @onsubmit:preventDefault novalidate aria-label="Abfrage">
+        <div class="feld">
+            <label for="zweck" class="form-label">Zweck *</label>
+            <select id="zweck" class="form-select @Ungueltig(UC002_Validator.FeldZweck)" @bind="zweckId"
+                    aria-invalid="@AriaUngueltig(UC002_Validator.FeldZweck)" aria-describedby="zweck-fehler">
+                <option value="">Bitte wählen</option>
+                @foreach (var z in zwecke)
+                {
+                    <option value="@z.Id">@Beschriftung(z)</option>
+                }
+            </select>
+            <FeldFehler Id="zweck-fehler" Text="@Fehler(UC002_Validator.FeldZweck)" />
+        </div>
+
+        <fieldset class="suche">
+            <legend class="visually-hidden">Suche</legend>
+            <div class="form-check form-check-inline">
+                <input id="suche-ahv" class="form-check-input" type="radio" name="suche"
+                       checked="@(suche == UC002_Suche.AhvNummer)" @onchange="() => SucheWaehlen(UC002_Suche.AhvNummer)" />
+                <label for="suche-ahv" class="form-check-label">AHV-Nummer</label>
+            </div>
+            <div class="form-check form-check-inline">
+                <input id="suche-name" class="form-check-input" type="radio" name="suche"
+                       checked="@(suche == UC002_Suche.NameVornameGeburtsdatum)"
+                       @onchange="() => SucheWaehlen(UC002_Suche.NameVornameGeburtsdatum)" />
+                <label for="suche-name" class="form-check-label">Name, Vorname und Geburtsdatum</label>
+            </div>
+        </fieldset>
+
+        @if (suche == UC002_Suche.AhvNummer)
+        {
+            <div class="feld">
+                <label for="ahv" class="form-label">AHV-Nummer *</label>
+                <input id="ahv" class="form-control ahv @Ungueltig(UC002_Validator.FeldAhvNummer)" inputmode="numeric"
+                       autocomplete="off" placeholder="756.XXXX.XXXX.XX" maxlength="16"
+                       @bind:get="ahvNummer" @bind:set="AhvNummerSetzen" @bind:event="oninput"
+                       aria-invalid="@AriaUngueltig(UC002_Validator.FeldAhvNummer)" aria-describedby="ahv-fehler" />
+                <FeldFehler Id="ahv-fehler" Text="@Fehler(UC002_Validator.FeldAhvNummer)" />
+            </div>
+        }
+        else
+        {
+            <div class="felder">
+                <div class="feld">
+                    <label for="name" class="form-label">Name *</label>
+                    <input id="name" class="form-control @Ungueltig(UC002_Validator.FeldName)" autocomplete="off"
+                           maxlength="@UC002_Validator.MaxLaengeName" @bind="name"
+                           aria-invalid="@AriaUngueltig(UC002_Validator.FeldName)" aria-describedby="name-fehler" />
+                    <FeldFehler Id="name-fehler" Text="@Fehler(UC002_Validator.FeldName)" />
+                </div>
+                <div class="feld">
+                    <label for="vorname" class="form-label">Vorname *</label>
+                    <input id="vorname" class="form-control @Ungueltig(UC002_Validator.FeldVorname)" autocomplete="off"
+                           maxlength="@UC002_Validator.MaxLaengeName" @bind="vorname"
+                           aria-invalid="@AriaUngueltig(UC002_Validator.FeldVorname)" aria-describedby="vorname-fehler" />
+                    <FeldFehler Id="vorname-fehler" Text="@Fehler(UC002_Validator.FeldVorname)" />
+                </div>
+                <div class="feld">
+                    <label for="geburtsdatum" class="form-label">Geburtsdatum *</label>
+                    <input id="geburtsdatum" type="date" class="form-control @Ungueltig(UC002_Validator.FeldGeburtsdatum)"
+                           @bind="geburtsdatum"
+                           aria-invalid="@AriaUngueltig(UC002_Validator.FeldGeburtsdatum)" aria-describedby="geburtsdatum-fehler" />
+                    <FeldFehler Id="geburtsdatum-fehler" Text="@Fehler(UC002_Validator.FeldGeburtsdatum)" />
+                </div>
+            </div>
+        }
+
+        <div class="aktion">
+            <button type="submit" class="btn btn-primary" disabled="@(laeuft || !RendererInfo.IsInteractive)">Abfragen</button>
+        </div>
+    </form>
+
+    <section class="ergebnis" aria-label="Ergebnis" aria-live="polite">
+        @if (laeuft)
+        {
+            <p>Abfrage läuft …</p>
+        }
+        else if (ergebnis?.AnzahlTreffer is { } anzahl)
+        {
+            <h2 class="h5">Ergebnis</h2>
+            @if (ergebnis.Person is { } p)
+            {
+                <div class="person @(p.Weggezogen ? "weggezogen" : "")">
+                    <p class="person-name"><strong>@p.Name @p.Vorname</strong>, geboren @Datum(p.Geburtsdatum)</p>
+                    @if (p.Weggezogen)
+                    {
+                        <p class="hinweis" role="status">Weggezogen am @Datum(p.Stichtag), neue Wohnsitzgemeinde unbekannt</p>
+                        <p class="letzte-bekannte">Letzte bekannte Adresse</p>
+                    }
+                    <p class="adresse">@p.Strasse@(p.Hausnummer is null ? "" : $" {p.Hausnummer}"), @p.Postleitzahl @p.Ort</p>
+                    <p class="adresse">
+                        Wohnsitzgemeinde@(p.Weggezogen ? " (letzte bekannte)" : ""): @p.Wohnsitzgemeinde (@p.BfsNummer)
+                        · Stichtag @Datum(p.Stichtag)
+                    </p>
+                </div>
+            }
+            else if (anzahl == 0)
+            {
+                <p class="meldung" role="status">@UC002_Handler.KeinePersonGefunden</p>
+            }
+            else
+            {
+                <p class="meldung" role="status">@anzahl Personen gefunden. Geben Sie die AHV-Nummer der Person ein.</p>
+            }
+            <p class="protokolliert">Diese Abfrage wurde protokolliert.</p>
+        }
+    </section>
+}

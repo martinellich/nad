@@ -8,6 +8,9 @@
 <AuthorizeView>
     <p>Angemeldet als <strong>@context.User.Identity?.Name</strong>.</p>
 </AuthorizeView>
+<AuthorizeView Roles="Sachbearbeitende">
+    <p><a href="adresse-abfragen">Adresse abfragen</a></p>
+</AuthorizeView>
 <AuthorizeView Roles="Datenschutzverantwortliche">
     <p><a href="zugriffsprotokoll">Zugriffsprotokoll einsehen</a></p>
 </AuthorizeView>

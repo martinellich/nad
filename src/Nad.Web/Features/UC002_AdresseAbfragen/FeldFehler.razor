@@ -1,0 +1,7 @@
+@* Fehler eines Felds, direkt beim Feld (A3). *@
+<div id="@Id" class="invalid-feedback @(Text is null ? "" : "d-block")" role="@(Text is null ? null : "alert")">@Text</div>
+
+@code {
+    [Parameter, EditorRequired] public string Id { get; set; } = default!;
+    [Parameter] public string? Text { get; set; }
+}

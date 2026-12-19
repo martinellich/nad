@@ -1,0 +1,72 @@
+.abfrage {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    max-width: 48rem;
+    margin-bottom: 1.5rem;
+}
+
+.feld {
+    min-width: 12rem;
+}
+
+.felder {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1rem;
+}
+
+.felder .feld {
+    flex: 1 1 12rem;
+}
+
+.ahv {
+    max-width: 14rem;
+}
+
+.suche {
+    border: 0;
+    margin: 0;
+    padding: 0;
+}
+
+.aktion {
+    display: flex;
+    justify-content: flex-end;
+}
+
+.ergebnis {
+    max-width: 48rem;
+}
+
+.person {
+    border: 1px solid var(--bs-border-color, #dee2e6);
+    border-radius: 0.375rem;
+    padding: 1rem;
+}
+
+.person p {
+    margin-bottom: 0.25rem;
+}
+
+.weggezogen .adresse {
+    color: var(--bs-secondary-color, #6c757d);
+}
+
+.hinweis {
+    font-weight: 600;
+}
+
+.letzte-bekannte {
+    color: var(--bs-secondary-color, #6c757d);
+    font-style: italic;
+}
+
+.meldung {
+    font-weight: 600;
+}
+
+.protokolliert {
+    margin-top: 0.75rem;
+    color: var(--bs-secondary-color, #6c757d);
+}

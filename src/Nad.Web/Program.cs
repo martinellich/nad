@@ -6,6 +6,7 @@ using Nad.Web.Anmeldung;
 using Nad.Web.Components;
 using Nad.Web.Data;
 using Nad.Web.Features.UC001_AdressmutationUebernehmen;
+using Nad.Web.Features.UC002_AdresseAbfragen;
 using Nad.Web.Features.UC003_ZugriffsprotokollEinsehen;
 
 var builder = WebApplication.CreateBuilder(args);
@@ -37,6 +38,8 @@ builder.Services.AddProblemDetails();
 // Use Cases
 builder.Services.AddScoped<IValidator<UC001_Command>, UC001_Validator>();
 builder.Services.AddScoped<UC001_Handler>();
+builder.Services.AddScoped<IValidator<UC002_Query>, UC002_Validator>();
+builder.Services.AddScoped<UC002_Handler>();
 builder.Services.AddScoped<UC003_Handler>();
 
 var app = builder.Build();

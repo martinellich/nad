@@ -7,7 +7,7 @@
 **Primärer Akteur:** Sachbearbeitende  
 **Ziel:** Die Sachbearbeitende erhält die aktuelle oder, nach einem Wegzug, die letzte bekannte Wohnadresse und Wohnsitzgemeinde einer Person für einen zulässigen Zweck ihrer berechtigten Stelle.  
 **Auslösendes Ereignis:** Die Sachbearbeitende will eine Person für einen Auftrag ihrer berechtigten Stelle erreichen.  
-**Status:** Getestet  
+**Status:** Abgeschlossen  
 
 **Anforderungen:** [FR-003, FR-004, FR-005, FR-006, NFR-002, C-001](../requirements.md)  
 **Schichten:** UI  

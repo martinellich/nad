@@ -80,7 +80,7 @@ public sealed class UC001AdressmutationUebernehmenHandlerTest(PostgresFixture po
     }
 
     [Fact]
-    [UseCase("UC-001", Scenario = "A1: Unvollständige oder ungültige Adressmutation", BusinessRules = ["BR-001"])]
+    [UseCase("UC-001", Scenario = "A1: Unvollständige oder ungültige Adressmutation", BusinessRules = ["BR-001"], Requirements = ["C-006"])]
     public async Task WeistUnvollstaendigeMutationMitJedemGrundZurueck()
     {
         var command = new UC001_Command(TestBenutzer.RegisterBern, null, null, null, null, null, null, null, null, null, null, null);
@@ -104,6 +104,22 @@ public sealed class UC001AdressmutationUebernehmenHandlerTest(PostgresFixture po
         Assert.False(result.Uebernommen);
         Assert.Equal(["Strasse fehlt.", "Postleitzahl fehlt.", "Ort fehlt."], result.Gruende);
         Assert.Null(await PersonAsync());
+    }
+
+    [Fact]
+    [UseCase("UC-001", Scenario = "A1: Unvollständige oder ungültige Adressmutation", BusinessRules = ["BR-001"])]
+    public async Task WeistUmzugOhneWohnadresseZurueck()
+    {
+        await ErfassteWohnhaftePersonAsync();
+        var command = Umzug() with { Strasse = null, Postleitzahl = null, Ort = null };
+
+        var result = await handler.HandleAsync(command, CancellationToken.None);
+
+        Assert.False(result.Uebernommen);
+        Assert.Equal(3, result.Gruende.Count); // Strasse, Postleitzahl und Ort, jeder Grund einzeln
+        var person = (await PersonAsync())!;
+        Assert.Equal("Bahnhofstrasse", person.Strasse);
+        Assert.Equal(1, await AnzahlMutationenAsync()); // nur der Zuzug
     }
 
     [Theory]
@@ -403,7 +419,7 @@ public sealed class UC001AdressmutationUebernehmenHandlerTest(PostgresFixture po
     }
 
     [Fact]
-    [UseCase("UC-001", BusinessRules = ["BR-006"])]
+    [UseCase("UC-001", BusinessRules = ["BR-006"], Requirements = ["C-005"])]
     public async Task UebernimmtNamenDerWirksamenMutation()
     {
         await ErfassteWohnhaftePersonAsync();

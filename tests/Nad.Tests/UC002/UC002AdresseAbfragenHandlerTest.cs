@@ -130,7 +130,7 @@ public sealed class UC002AdresseAbfragenHandlerTest(PostgresFixture postgres) : 
     }
 
     [Fact]
-    [UseCase("UC-002", Scenario = "A3: Ungültige Eingabe", BusinessRules = ["BR-001"])]
+    [UseCase("UC-002", Scenario = "A3: Ungültige Eingabe", BusinessRules = ["BR-001"], Requirements = ["C-001"])]
     public async Task WeistEinenZweckEinerAnderenStelleZurueck()
     {
         var result = await MitAhvAsync(anna.AhvNummer, zweck: ZustellungVersicherungsentscheid);

@@ -1,0 +1,39 @@
+.anmeldung {
+    display: grid;
+    grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
+    max-width: 62rem;
+    margin: 1rem auto;
+    overflow: hidden;
+}
+
+.anmeldung-form {
+    padding: clamp(1.5rem, 5vw, 3.5rem);
+}
+
+.anmeldung-form h1 {
+    margin-bottom: 1.75rem;
+}
+
+.anmelden .btn {
+    margin-top: .75rem;
+}
+
+.anmeldung-bild {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 1.5rem;
+    padding: clamp(1.5rem, 4vw, 3rem);
+    background: var(--nad-tinte);
+    color: #fff;
+}
+
+.anmeldung-bild p {
+    max-width: 24rem;
+    margin: 0;
+    font-size: 1.125rem;
+}
+
+@media (max-width: 760px) {
+    .anmeldung { grid-template-columns: 1fr; margin-block: 0; }
+}

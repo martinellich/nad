@@ -5,8 +5,9 @@
 <PageTitle>Zugriffsprotokoll · NAD</PageTitle>
 
 <h1>Zugriffsprotokoll</h1>
+<p class="einleitung">Welche berechtigte Stelle hat wann und zu welchem Zweck nach einer Person gesucht? Ohne Zeitraum erscheinen die Protokolleinträge von heute und den 29 Tagen davor.</p>
 
-<section class="filter" aria-label="Filter">
+<section class="filter karte" aria-label="Filter">
     <div class="filter-feld">
         <label for="beginn" class="form-label">Beginn</label>
         <input id="beginn" type="date" class="form-control @(Fehler(UC003_Handler.FilterZeitraum) is null ? "" : "is-invalid")"
@@ -53,12 +54,13 @@ else if (ergebnis is not null)
 {
     @if (ergebnis.Anzahl == 0)
     {
-        <p class="leer" role="status">@UC003_Handler.KeineEintraege</p>
+        <p class="leer karte" role="status">@UC003_Handler.KeineEintraege</p>
     }
     else
     {
         <p class="anzahl" role="status">@ergebnis.Anzahl Protokolleinträge</p>
-        <table class="table table-sm protokoll">
+        <div class="protokoll-rahmen karte" role="region" aria-label="Protokolleinträge" tabindex="0">
+        <table class="table protokoll">
             <thead>
                 <tr>
                     <th scope="col">Zeitpunkt</th>
@@ -66,7 +68,7 @@ else if (ergebnis is not null)
                     <th scope="col">Sachbearbeitende</th>
                     <th scope="col">Zweck</th>
                     <th scope="col">Identifikationsmerkmale</th>
-                    <th scope="col">Anzahl Treffer</th>
+                    <th scope="col" class="zahl">Anzahl Treffer</th>
                     <th scope="col">Gefundene Person</th>
                 </tr>
             </thead>
@@ -74,16 +76,17 @@ else if (ergebnis is not null)
                 @foreach (var z in ergebnis.Eintraege)
                 {
                     <tr>
-                        <td>@Lokal(z.Zeitpunkt)</td>
+                        <td class="zeitpunkt">@Lokal(z.Zeitpunkt)</td>
                         <td>@z.BerechtigteStelle</td>
                         <td>@z.Sachbearbeitende</td>
                         <td>@z.Zweck</td>
                         <td>@z.Identifikationsmerkmale</td>
-                        <td>@z.AnzahlTreffer</td>
+                        <td class="zahl">@z.AnzahlTreffer</td>
                         <td>@(z.PersonAhvNummer is null ? "–" : $"{z.PersonName} {z.PersonVorname}, {z.PersonAhvNummer}")</td>
                     </tr>
                 }
             </tbody>
         </table>
+        </div>
     }
 }

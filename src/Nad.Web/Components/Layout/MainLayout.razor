@@ -1,22 +1,45 @@
-﻿@inherits LayoutComponentBase
+@inherits LayoutComponentBase
+@using System.Security.Claims
 
-<div class="page">
-    <div class="sidebar">
-        <NavMenu />
-    </div>
-
-    <main>
-        <div class="top-row px-4">
+<div class="seite">
+    <header class="kopf">
+        <div class="rahmen kopf-zeile">
+            <a class="marke" href="">
+                <img src="favicon.svg" alt="" width="40" height="40" />
+                <span class="marke-kurz">NAD</span>
+                <span class="marke-lang">Nationaler Adressdienst</span>
+            </a>
+            <AuthorizeView>
+                <div class="konto">
+                    <span class="konto-person">
+                        <strong>@context.User.Identity?.Name</strong>
+                        <span>@context.User.FindFirstValue(ClaimTypes.Role)</span>
+                    </span>
+                    <form method="post" action="/konto/abmelden" data-enhance="false">
+                        <AntiforgeryToken />
+                        <button type="submit" class="btn btn-outline-secondary btn-sm">Abmelden</button>
+                    </form>
+                </div>
+            </AuthorizeView>
         </div>
+        <AuthorizeView>
+            <NavMenu />
+        </AuthorizeView>
+    </header>
 
-        <article class="content px-4">
-            @Body
-        </article>
+    <main class="rahmen inhalt">
+        @Body
     </main>
+
+    <footer class="fuss">
+        <div class="rahmen fuss-zeile">
+            <span>Bundesamt für Statistik BFS</span>
+            <span>Demo «NAD-Mini» · ausschliesslich synthetische Personendaten</span>
+        </div>
+    </footer>
 </div>
 
-<div id="blazor-error-ui" data-nosnippet>
-    An unhandled error has occurred.
-    <a href="." class="reload">Reload</a>
-    <span class="dismiss">🗙</span>
+<div id="blazor-error-ui" role="alert" data-nosnippet>
+    Es ist ein unerwarteter Fehler aufgetreten.
+    <a href="." class="reload">Seite neu laden</a>
 </div>

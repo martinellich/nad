@@ -3,6 +3,8 @@
 
 <PageTitle>Anmelden · NAD</PageTitle>
 
+<div class="anmeldung karte">
+<div class="anmeldung-form">
 <h1>Anmelden</h1>
 
 <form method="post" action="/konto/anmelden" data-enhance="false" class="anmelden">
@@ -20,8 +22,14 @@
         <label for="passwort" class="form-label">Passwort</label>
         <input id="passwort" name="passwort" type="password" class="form-control" autocomplete="current-password" required />
     </div>
-    <button type="submit" class="btn btn-primary">Anmelden</button>
+    <button type="submit" class="btn btn-primary w-100">Anmelden</button>
 </form>
+</div>
+<div class="anmeldung-bild">
+    <Netzgrafik />
+    <p>Adresse und Wohnsitz: zentral abgefragt, jeder Zugriff nachvollziehbar.</p>
+</div>
+</div>
 
 @code {
     [SupplyParameterFromQuery] private string? ReturnUrl { get; set; }

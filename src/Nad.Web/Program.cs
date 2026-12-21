@@ -53,6 +53,8 @@ if (!app.Environment.IsDevelopment())
 app.UseWhen(c => !c.Request.Path.StartsWithSegments("/api"),
     b => b.UseStatusCodePagesWithReExecute("/not-found", createScopeForStatusCodePages: true));
 app.UseHttpsRedirection();
+// Ausdrücklich nach den Status-Seiten: sonst wählt die erneute Ausführung den Endpunkt /not-found nicht aus.
+app.UseRouting();
 
 app.UseAuthentication();
 app.UseAuthorization();

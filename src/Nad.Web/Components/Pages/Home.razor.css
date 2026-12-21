@@ -1,0 +1,61 @@
+.auftakt {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: center;
+    gap: 2rem;
+    padding: 1.5rem clamp(1.5rem, 4vw, 3.5rem);
+    background: var(--nad-tinte);
+    border-radius: 6px;
+    color: #fff;
+}
+
+.auftakt-text p {
+    max-width: 32rem;
+    margin: 1rem 0 0;
+    color: #dbe5ed;
+    font-size: 1.125rem;
+}
+
+.auftakt-bild {
+    justify-self: end;
+    width: 100%;
+    max-width: 27rem;
+}
+
+.aufgaben {
+    margin-top: 2.5rem;
+}
+
+.aufgaben h2 {
+    margin-bottom: 1rem;
+}
+
+.aufgabe {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1.5rem;
+    max-width: 36rem;
+    padding: 1.25rem 1.5rem;
+    color: var(--nad-tinte);
+    text-decoration: none;
+}
+
+.aufgabe:hover {
+    border-color: var(--nad-tinte);
+}
+
+.aufgabe-text {
+    display: block;
+    margin-top: .25rem;
+    color: var(--nad-gedaempft);
+}
+
+.pfeil {
+    color: var(--nad-rot);
+    font-size: 1.5rem;
+}
+
+@media (max-width: 760px) {
+    .auftakt { grid-template-columns: 1fr; }
+}

@@ -5,6 +5,7 @@
 <PageTitle>Adresse abfragen · NAD</PageTitle>
 
 <h1>Adresse abfragen</h1>
+<p class="einleitung">Wohnadresse und Wohnsitzgemeinde einer Person für den gesetzlichen Zweck Ihrer berechtigten Stelle. Jede Abfrage wird protokolliert.</p>
 
 @if (zwecke is null)
 {
@@ -12,7 +13,7 @@
 }
 else
 {
-    <form class="abfrage" @onsubmit="Abfragen" @onsubmit:preventDefault novalidate aria-label="Abfrage">
+    <form class="abfrage karte" @onsubmit="Abfragen" @onsubmit:preventDefault novalidate aria-label="Abfrage">
         <div class="feld">
             <label for="zweck" class="form-label">Zweck *</label>
             <select id="zweck" class="form-select @Ungueltig(UC002_Validator.FeldZweck)" @bind="zweckId"
@@ -91,17 +92,17 @@ else
         }
         else if (ergebnis?.AnzahlTreffer is { } anzahl)
         {
-            <h2 class="h5">Ergebnis</h2>
+            <h2>Ergebnis</h2>
             @if (ergebnis.Person is { } p)
             {
-                <div class="person @(p.Weggezogen ? "weggezogen" : "")">
+                <div class="person karte @(p.Weggezogen ? "weggezogen" : "")">
                     <p class="person-name"><strong>@p.Name @p.Vorname</strong>, geboren @Datum(p.Geburtsdatum)</p>
                     @if (p.Weggezogen)
                     {
                         <p class="hinweis" role="status">Weggezogen am @Datum(p.Stichtag), neue Wohnsitzgemeinde unbekannt</p>
                         <p class="letzte-bekannte">Letzte bekannte Adresse</p>
                     }
-                    <p class="adresse">@p.Strasse@(p.Hausnummer is null ? "" : $" {p.Hausnummer}"), @p.Postleitzahl @p.Ort</p>
+                    <p class="adresse wohnadresse">@p.Strasse@(p.Hausnummer is null ? "" : $" {p.Hausnummer}"), @p.Postleitzahl @p.Ort</p>
                     <p class="adresse">
                         Wohnsitzgemeinde@(p.Weggezogen ? " (letzte bekannte)" : ""): @p.Wohnsitzgemeinde (@p.BfsNummer)
                         · Stichtag @Datum(p.Stichtag)
@@ -110,11 +111,11 @@ else
             }
             else if (anzahl == 0)
             {
-                <p class="meldung" role="status">@UC002_Handler.KeinePersonGefunden</p>
+                <p class="meldung karte" role="status">@UC002_Handler.KeinePersonGefunden</p>
             }
             else
             {
-                <p class="meldung" role="status">@anzahl Personen gefunden. Geben Sie die AHV-Nummer der Person ein.</p>
+                <p class="meldung karte" role="status">@anzahl Personen gefunden. Geben Sie die AHV-Nummer der Person ein.</p>
             }
             <p class="protokolliert">Diese Abfrage wurde protokolliert.</p>
         }

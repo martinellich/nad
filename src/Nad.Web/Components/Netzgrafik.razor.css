@@ -1,0 +1,5 @@
+.netzgrafik { display: block; width: 100%; height: auto; }
+.netz-linien { fill: none; stroke: #9fb4c7; stroke-opacity: .35; stroke-width: .9; }
+.netz-orte { fill: #dbe5ed; }
+.netz-pin { fill: #d8232a; stroke: #fff; stroke-width: 1.5; }
+.netz-pin-mitte { fill: #fff; }

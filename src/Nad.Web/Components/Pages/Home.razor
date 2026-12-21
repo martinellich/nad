@@ -3,14 +3,35 @@
 
 <PageTitle>NAD · Nationaler Adressdienst</PageTitle>
 
-<h1>Nationaler Adressdienst</h1>
+<section class="auftakt">
+    <div class="auftakt-text">
+        <h1>Nationaler Adressdienst</h1>
+        <p>Berechtigte Stellen finden die aktuelle Adresse und den Wohnsitz einer Person sicher und rechtmässig an einer zentralen Stelle.</p>
+    </div>
+    <div class="auftakt-bild"><Netzgrafik /></div>
+</section>
 
-<AuthorizeView>
-    <p>Angemeldet als <strong>@context.User.Identity?.Name</strong>.</p>
-</AuthorizeView>
-<AuthorizeView Roles="Sachbearbeitende">
-    <p><a href="adresse-abfragen">Adresse abfragen</a></p>
-</AuthorizeView>
-<AuthorizeView Roles="Datenschutzverantwortliche">
-    <p><a href="zugriffsprotokoll">Zugriffsprotokoll einsehen</a></p>
-</AuthorizeView>
+<section class="aufgaben" aria-labelledby="aufgaben-titel">
+    <h2 id="aufgaben-titel">Ihre Aufgaben</h2>
+    <AuthorizeView Roles="Sachbearbeitende">
+        <a class="aufgabe karte" href="adresse-abfragen">
+            <span>
+                <strong>Adresse abfragen</strong>
+                <span class="aufgabe-text">Wohnadresse und Wohnsitzgemeinde einer Person für einen gesetzlichen Zweck abfragen.</span>
+            </span>
+            <span class="pfeil" aria-hidden="true">→</span>
+        </a>
+    </AuthorizeView>
+    <AuthorizeView Roles="Datenschutzverantwortliche">
+        <a class="aufgabe karte" href="zugriffsprotokoll">
+            <span>
+                <strong>Zugriffsprotokoll einsehen</strong>
+                <span class="aufgabe-text">Zugriffe nach Zeitraum, berechtigter Stelle und Person prüfen.</span>
+            </span>
+            <span class="pfeil" aria-hidden="true">→</span>
+        </a>
+    </AuthorizeView>
+    <AuthorizeView Roles="Einwohnerregister">
+        <p class="einleitung">Für Ihre Rolle ist in dieser Demo keine Maske verfügbar.</p>
+    </AuthorizeView>
+</section>

@@ -1,27 +1,21 @@
 .abfrage {
     display: flex;
     flex-direction: column;
-    gap: 1rem;
-    max-width: 48rem;
-    margin-bottom: 1.5rem;
-}
-
-.feld {
-    min-width: 12rem;
+    gap: 1.25rem;
+    max-width: 52rem;
+    margin-block: 1.75rem 2rem;
+    padding: clamp(1.25rem, 3vw, 2rem);
 }
 
 .felder {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 1rem;
-}
-
-.felder .feld {
-    flex: 1 1 12rem;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(13rem, 1fr));
+    gap: 1.25rem;
 }
 
 .ahv {
-    max-width: 14rem;
+    max-width: 16rem;
+    font-variant-numeric: tabular-nums;
 }
 
 .suche {
@@ -33,40 +27,55 @@
 .aktion {
     display: flex;
     justify-content: flex-end;
+    padding-top: 1.25rem;
+    border-top: 1px solid var(--nad-linie);
 }
 
 .ergebnis {
-    max-width: 48rem;
+    max-width: 52rem;
 }
 
-.person {
-    border: 1px solid var(--bs-border-color, #dee2e6);
-    border-radius: 0.375rem;
-    padding: 1rem;
+.ergebnis h2 {
+    margin-bottom: .75rem;
+}
+
+.person, .meldung {
+    padding: 1.5rem clamp(1.25rem, 3vw, 2rem);
 }
 
 .person p {
-    margin-bottom: 0.25rem;
+    margin-bottom: .4rem;
 }
 
-.weggezogen .adresse {
-    color: var(--bs-secondary-color, #6c757d);
+.person p:last-child {
+    margin-bottom: 0;
 }
 
-.hinweis {
+.wohnadresse {
+    font-size: 1.375rem;
+    font-weight: 700;
+    line-height: 1.35;
+}
+
+.weggezogen .adresse, .letzte-bekannte, .protokolliert {
+    color: var(--nad-gedaempft);
+}
+
+.person .hinweis {
+    margin-block: .9rem;
+    padding: .7rem 1rem;
+    background: #fff4d6;
+    border: 1px solid #e3c477;
+    border-radius: 4px;
     font-weight: 600;
 }
 
-.letzte-bekannte {
-    color: var(--bs-secondary-color, #6c757d);
-    font-style: italic;
-}
-
 .meldung {
+    margin: 0;
     font-weight: 600;
 }
 
 .protokolliert {
-    margin-top: 0.75rem;
-    color: var(--bs-secondary-color, #6c757d);
+    margin-top: .75rem;
+    font-size: .9375rem;
 }

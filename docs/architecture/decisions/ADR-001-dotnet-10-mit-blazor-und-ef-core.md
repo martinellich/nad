@@ -1,6 +1,6 @@
 # ADR-001: .NET 10 mit Blazor und EF Core
 
-**Status:** Proposed
+**Status:** Accepted
 **Date:** 2026-12-15
 **Requirements:** C-008, NFR-002, NFR-003
 

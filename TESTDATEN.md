@@ -1,9 +1,8 @@
 # NAD-Mini: Demo-Benutzer und Testdaten
 
-Alle Daten sind synthetisch (C-007). Stand: 19.12.2026, Code-Stand `65032fd`.
+Alle Daten sind synthetisch (C-007). Stand: 22.12.2026, Branch `demo/uc002-fertig`.
 
-> **Nicht einchecken.** Das Passwort stammt aus den lokalen user-secrets (`Demo:Passwort`) und gehört nicht ins
-> Repository (siehe AGENTS.md, «Daten und Sicherheit»).
+> **Demo-Passwort, nur für synthetische Daten.** Die Anwendung liest es aus den lokalen user-secrets (`Demo:Passwort`).
 
 ## Starten
 
@@ -24,8 +23,8 @@ Alle Benutzer haben dasselbe Passwort: **`password`**
 |-----------------|------------------------|-----------------------------|------------------------------------|------------------------------------------|
 | `register-bern` | Einwohnerregister Bern | Einwohnerregister           | Gemeinde Bern (BFS 351)            | Schnittstelle UC-001 (HTTP Basic)        |
 | `register-thun` | Einwohnerregister Thun | Einwohnerregister           | Gemeinde Thun (BFS 942)            | Schnittstelle UC-001 (HTTP Basic)        |
-| `s.keller`      | Sandra Keller          | Sachbearbeitende            | Steueramt Kanton Bern              | Weboberfläche (UC-002 noch Entwurf)      |
-| `m.roth`        | Marco Roth             | Sachbearbeitende            | Zentrale Ausgleichsstelle          | Weboberfläche (UC-002 noch Entwurf)      |
+| `s.keller`      | Sandra Keller          | Sachbearbeitende            | Steueramt Kanton Bern              | Weboberfläche: `/adresse-abfragen`       |
+| `m.roth`        | Marco Roth             | Sachbearbeitende            | Zentrale Ausgleichsstelle          | Weboberfläche: `/adresse-abfragen`       |
 | `d.weber`       | Daniel Weber           | Datenschutzverantwortliche  | –                                  | Weboberfläche: `/zugriffsprotokoll`      |
 
 Anmeldung in der Weboberfläche unter `http://localhost:5177/anmelden`. Ruft eine Sachbearbeitende
@@ -94,7 +93,7 @@ Lausanne 5586 (VD), Genève 6621 (GE).
 
 ## Adresse abfragen (UC-002) – `s.keller`, `m.roth`
 
-UC-002 ist im Status **Entwurf** und noch nicht umgesetzt. Die Demo-Personen sind auf diese Fälle ausgelegt:
+UC-002 ist umgesetzt (Status **Abgeschlossen**), Maske `/adresse-abfragen`. Die Demo-Personen decken diese Fälle ab:
 
 | Suche                                               | Fall                          |
 |-----------------------------------------------------|-------------------------------|

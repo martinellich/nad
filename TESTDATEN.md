@@ -2,8 +2,7 @@
 
 Alle Daten sind synthetisch (C-007). Stand: 19.12.2026, Code-Stand `65032fd`.
 
-> **Nicht einchecken.** Das Passwort stammt aus den lokalen user-secrets (`Demo:Passwort`) und gehört nicht ins
-> Repository (siehe AGENTS.md, «Daten und Sicherheit»).
+> **Demo-Passwort, nur für synthetische Daten.** Die Anwendung liest es aus den lokalen user-secrets (`Demo:Passwort`).
 
 ## Starten
 
